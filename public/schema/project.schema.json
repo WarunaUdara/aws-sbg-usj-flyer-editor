@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://warunaudara.github.io/aws-sbg-usj-flyer-editor/schema/project.schema.json",
+  "title": "Builder Studio Pro 2 project",
+  "description": "Portable project format written by Builder Studio Pro 2. All coordinates are in artboard pixels. Images are embedded as data URLs so a project opens without external files.",
+  "type": "object",
+  "required": ["version", "name", "w", "h", "n", "assets", "tiles", "mask", "objects"],
+  "additionalProperties": true,
+  "properties": {
+    "version": { "const": 1 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "w": { "type": "integer", "minimum": 200, "maximum": 6000 },
+    "h": { "type": "integer", "minimum": 200, "maximum": 6000 },
+    "n": { "type": "integer", "minimum": 3, "maximum": 60, "description": "Number of base squares along the shorter side." },
+    "bg": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "bgEnd": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "bgMid": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "bgKind": { "enum": ["solid", "gradient", "radial"] },
+    "bgThree": { "type": "boolean" },
+    "bgAngle": { "type": "number", "minimum": 0, "maximum": 360 },
+    "gridColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "gridOpacity": { "type": "number", "minimum": 0, "maximum": 100 },
+    "gridWidth": { "type": "number", "minimum": 0.2, "maximum": 10 },
+    "gridVisible": { "type": "boolean" },
+    "gridInset": { "type": "integer", "minimum": 0, "maximum": 20 },
+    "gridBorder": { "enum": ["yes", "no"] },
+    "snap": { "type": "boolean" },
+    "transparent": { "type": "boolean" },
+    "guides": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["axis", "pos"],
+        "properties": {
+          "axis": { "enum": ["x", "y"] },
+          "pos": { "type": "number" }
+        }
+      }
+    },
+    "mask": {
+      "type": "array",
+      "maxItems": 10000,
+      "description": "Cells whose interior grid lines are hidden, encoded as \"column,row\".",
+      "items": { "type": "string", "pattern": "^[0-9]+,[0-9]+$" }
+    },
+    "cutCells": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "type": "string", "pattern": "^[0-9]+,[0-9]+$" }
+    },
+    "tiles": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/tile" }
+    },
+    "objects": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": { "$ref": "#/$defs/object" }
+    },
+    "assets": {
+      "type": "array",
+      "maxItems": 200,
+      "items": { "$ref": "#/$defs/asset" }
+    }
+  },
+  "$defs": {
+    "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "tile": {
+      "type": "object",
+      "required": ["c", "r", "size", "kind", "a", "b"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string" },
+        "c": { "type": "integer", "minimum": 0 },
+        "r": { "type": "integer", "minimum": 0 },
+        "size": { "type": "integer", "minimum": 1, "maximum": 60, "description": "Tile edge in base-square multiples: 1, 2, 3, 4 or 5." },
+        "kind": { "enum": ["solid", "gradient"] },
+        "a": { "$ref": "#/$defs/hex" },
+        "b": { "$ref": "#/$defs/hex" },
+        "angle": { "type": "number" },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 100 },
+        "hidden": { "type": "boolean" },
+        "locked": { "type": "boolean" }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["id", "name", "src", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "name": { "type": "string", "maxLength": 200 },
+        "src": { "type": "string", "description": "Self-contained data URL or a built-in asset URL." },
+        "w": { "type": "number", "minimum": 1 },
+        "h": { "type": "number", "minimum": 1 }
+      }
+    },
+    "object": {
+      "type": "object",
+      "required": ["type", "x", "y", "w", "h"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "enum": ["text", "image", "rect", "square", "circle", "triangle", "diamond", "line", "chip", "arrow", "star"] },
+        "name": { "type": "string", "maxLength": 200 },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number", "minimum": 1 },
+        "h": { "type": "number", "minimum": 1 },
+        "rotation": { "type": "number" },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 100 },
+        "fill": { "$ref": "#/$defs/hex" },
+        "fill2": { "$ref": "#/$defs/hex" },
+        "stroke": { "$ref": "#/$defs/hex" },
+        "strokeWidth": { "type": "number" },
+        "kind": { "enum": ["solid", "gradient", "none"] },
+        "angle": { "type": "number" },
+        "radius": { "type": "number" },
+        "group": { "type": "string" },
+        "hidden": { "type": "boolean" },
+        "locked": { "type": "boolean" },
+        "text": { "type": "string", "maxLength": 20000 },
+        "font": { "type": "string" },
+        "fontSize": { "type": "number", "minimum": 6, "maximum": 1000 },
+        "weight": { "type": "number", "minimum": 100, "maximum": 900 },
+        "align": { "enum": ["left", "center", "right", "justify"] },
+        "valign": { "enum": ["top", "middle", "bottom"] },
+        "lineHeight": { "type": "number", "minimum": 0.8, "maximum": 3 },
+        "letterSpacing": { "type": "number" },
+        "italic": { "type": "boolean" },
+        "underline": { "type": "boolean" },
+        "strike": { "type": "boolean" },
+        "wrap": { "type": "boolean" },
+        "fixedText": { "type": "boolean" },
+        "assetId": { "type": "string" },
+        "keepRatio": { "type": "boolean" },
+        "fitMode": { "enum": ["contain", "cover"] },
+        "flipX": { "type": "boolean" },
+        "flipY": { "type": "boolean" }
+      }
+    }
+  }
+}

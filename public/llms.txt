@@ -1,0 +1,105 @@
+# Builder Studio Pro 2 — AWS Builder Flyer Studio
+
+> A single-page, offline-capable flyer editor for the AWS Student Builder Group at the University of Sri Jayewardenepura. It uses mathematically consistent square grids, editable reference templates, embedded logos, and PNG/JPEG/SVG export. It is usable by people in a browser and drivable by agents through a documented in-page bridge.
+
+## Canonical URLs
+
+- App: https://warunaudara.github.io/aws-sbg-usj-flyer-editor/
+- This file: https://warunaudara.github.io/aws-sbg-usj-flyer-editor/llms.txt
+- Template manifest: https://warunaudara.github.io/aws-sbg-usj-flyer-editor/templates.json
+- Project schema: https://warunaudara.github.io/aws-sbg-usj-flyer-editor/schema/project.schema.json
+- Source: https://github.com/WarunaUdara/aws-sbg-usj-flyer-editor
+
+## What an agent can do
+
+Everything runs client-side. There is no API key, account, upload, or private endpoint. An agent with browser automation can open a deep link, edit the project JSON, and export an image without touching a server.
+
+### Deep links
+
+- `/?template=meetup` — default speaker flyer
+- `/?template=speaker|workshop|minimal|blank`
+- `/?template=ref0` … `/?template=ref9` — the 10 reference-inspired editable layouts
+- `/?fresh=1&template=ref4` — ignore browser autosave and start from the template
+- `/?project=https://example.com/flyer.builder.json` — load a project on start (same-origin or CORS-enabled)
+- `/?project=./examples/agent-starter.builder.json` — a minimal, valid starter project
+
+### In-page bridge
+
+After the editor mounts, `window.BuilderStudio` exposes:
+
+| Method | Result |
+| --- | --- |
+| `getProject()` | Current project object (JSON-compatible). |
+| `getSummary()` | `{ name, width, height, cells, tiles, objects, assets, guides, background }`. |
+| `listTemplates()` | All 15 template descriptors. |
+| `loadTemplate(id)` | Base id (`meetup`, `speaker`, `workshop`, `minimal`, `blank`) or reference id (`ref0`–`ref9`). |
+| `loadReferenceTemplate(i)` | Reference layout by index 0–9. |
+| `loadProject(project)` | Validate and load an object or JSON string. Throws on invalid input. |
+| `exportProject()` | Portable JSON string, including embedded image data. |
+| `downloadProject()` | Trigger the browser project download. |
+| `exportImage(format, scale, quality)` | `png`, `jpg`, or `svg`; scale 0.25–4. Returns `{ format, width, height, bytes, dataUrl, filename }`. |
+| `exportSVG()` | Self-contained SVG string (images are embedded). |
+| `undo()` / `redo()` | History controls; return a summary. |
+| `setMode(mode)` | `select`, `paint`, `erase`, `mask`, `merge`, `unmerge`, `fillregion`, `marquee`. |
+| `rename(name)` | Rename the project. |
+
+Example:
+
+```js
+const studio = window.BuilderStudio;
+studio.loadTemplate("ref3");
+studio.loadProject(myProjectObject);
+const png = await studio.exportImage("png", 2);
+// png.dataUrl is a data:image/png URL; png.filename is suggested
+```
+
+### postMessage bridge (iframes)
+
+Send to the app frame:
+
+```js
+frame.contentWindow.postMessage(
+  { source: "builder-agent", id: "req-1", type: "exportImage", format: "png", scale: 2 },
+  "*",
+);
+```
+
+Replies arrive with `source: "builder-studio"`, the same `id`, and either `ok: true, result` or `ok: false, error`. Supported types: `getProject`, `getSummary`, `listTemplates`, `loadTemplate`, `loadProject`, `exportProject`, `exportImage`, `exportSVG`, `undo`, `redo`, `setMode`, `rename`.
+
+## Project format
+
+A project is a JSON document with `version: 1`, artboard `w`/`h`, a base-square count `n`, background and grid settings, `tiles`, `mask`, `objects`, `assets`, and `guides`. See `schema/project.schema.json`.
+
+Rules that matter:
+
+- Tile `size` is an integer multiple of the base square (1–5 in the UI). Never stretch a square into a rectangle.
+- `mask` entries are `"column,row"` cells whose internal grid lines are hidden.
+- `assets[].src` is normally a data URL, so projects open without external files.
+- `objects[].type` is one of `text`, `image`, `rect`, `square`, `circle`, `triangle`, `diamond`, `line`, `chip`, `arrow`, `star`.
+- Text objects keep `text`, `font`, `fontSize`, `weight`, `align`, `lineHeight`, `letterSpacing`, `underline`, `strike`, `valign`, `wrap`, `fixedText`.
+- Images use `assetId`, `fitMode` (`contain`/`cover`), `flipX`, `flipY`, and `keepRatio`.
+- `group` links objects into a movable/rotatable group.
+
+## Templates and assets
+
+`templates.json` lists all 15 templates, their formats, preview images, and deep links. Embedded originals:
+
+- `assets/builtin-portrait.webp` — the supplied speaker portrait (1892 × 2048)
+- `assets/aws-logo-white.svg`, `assets/aws-logo-dark.svg`
+- `assets/aws-logo-white.webp`, `assets/aws-logo-dark.webp`
+- `assets/ref-0.webp` … `assets/ref-9.webp` — the ten supplied references
+
+Brand note: AWS Orange `#FF9900` and Squid Ink `#232F3E` are documented AWS identity colors. The additional accents and gradients are creative presets inspired by the supplied references, not a certified official chapter brand kit.
+
+## UI automation hints
+
+- Stable element IDs include `#art` (canvas), `#projectName`, `#export`, `#doExport`, `#save`, `#open`, `#agentOpen`, `#newTemplates`, `#inspector`, `#layers`.
+- Buttons and inputs have accessible labels; use the accessibility tree rather than coordinates.
+- Keyboard shortcuts: V/B/E/G, M/R/F/S, Delete, Ctrl/Cmd+D, Ctrl/Cmd+Z, Shift+Ctrl/Cmd+Z, Ctrl/Cmd+S, arrow keys, Shift+arrows.
+- Double-click a text object to edit it inline; Ctrl/Cmd+Enter commits, Escape cancels.
+- Export never includes selection handles, rulers, guides, or the round safe-zone guide.
+- Raster export is limited to 8192 px per side and 40 megapixels. Use SVG for larger or print work.
+
+## Offline behaviour
+
+The app is a static site with a service worker. After the first successful load it can reopen offline. Project autosave uses `localStorage` key `builder-studio-pro-v2`; use Save project or `exportProject()` for durable copies.

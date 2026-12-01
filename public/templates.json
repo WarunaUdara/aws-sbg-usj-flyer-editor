@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "generatedFor": "Builder Studio Pro 2",
+  "defaultTemplate": "meetup",
+  "templates": [
+    {
+      "id": "meetup",
+      "kind": "base",
+      "name": "Cloud application meetup",
+      "description": "Speaker flyer with portrait, event title, date and organizer footer.",
+      "deepLink": "./?template=meetup",
+      "format": { "width": 1200, "height": 1200, "cells": 16 }
+    },
+    {
+      "id": "speaker",
+      "kind": "base",
+      "name": "Speaker spotlight",
+      "description": "Portrait-led event layout.",
+      "deepLink": "./?template=speaker",
+      "format": { "width": 1200, "height": 1200, "cells": 16 }
+    },
+    {
+      "id": "workshop",
+      "kind": "base",
+      "name": "Cloud workshop",
+      "description": "Centred workshop poster.",
+      "deepLink": "./?template=workshop",
+      "format": { "width": 1200, "height": 1200, "cells": 16 }
+    },
+    {
+      "id": "minimal",
+      "kind": "base",
+      "name": "Builder announcement",
+      "description": "Grid with a geometric accent.",
+      "deepLink": "./?template=minimal",
+      "format": { "width": 1200, "height": 1200, "cells": 16 }
+    },
+    {
+      "id": "blank",
+      "kind": "base",
+      "name": "Blank grid",
+      "description": "Empty mathematically square grid.",
+      "deepLink": "./?template=blank",
+      "format": { "width": 1200, "height": 1200, "cells": 16 }
+    },
+    {
+      "id": "ref0",
+      "kind": "reference",
+      "name": "Builder anniversary",
+      "description": "Pixel patterns and violet tiles.",
+      "preview": "./assets/ref-0.webp",
+      "deepLink": "./?template=ref0",
+      "format": { "width": 1920, "height": 1080, "cells": 17 }
+    },
+    {
+      "id": "ref1",
+      "kind": "reference",
+      "name": "Student rewards · violet",
+      "description": "Monochromatic purple grid.",
+      "preview": "./assets/ref-1.webp",
+      "deepLink": "./?template=ref1",
+      "format": { "width": 1600, "height": 900, "cells": 9 }
+    },
+    {
+      "id": "ref2",
+      "kind": "reference",
+      "name": "Student rewards · blue",
+      "description": "Monochromatic blue grid.",
+      "preview": "./assets/ref-2.webp",
+      "deepLink": "./?template=ref2",
+      "format": { "width": 1900, "height": 800, "cells": 6 }
+    },
+    {
+      "id": "ref3",
+      "kind": "reference",
+      "name": "Minimal white",
+      "description": "White background with a gradient accent.",
+      "preview": "./assets/ref-3.webp",
+      "deepLink": "./?template=ref3",
+      "format": { "width": 1200, "height": 1200, "cells": 6 }
+    },
+    {
+      "id": "ref4",
+      "kind": "reference",
+      "name": "Sunrise gradient",
+      "description": "Yellow, pink and purple.",
+      "preview": "./assets/ref-4.webp",
+      "deepLink": "./?template=ref4",
+      "format": { "width": 1600, "height": 900, "cells": 9 }
+    },
+    {
+      "id": "ref5",
+      "kind": "reference",
+      "name": "Mint & pink tiles",
+      "description": "Dark geometric composition.",
+      "preview": "./assets/ref-5.webp",
+      "deepLink": "./?template=ref5",
+      "format": { "width": 1600, "height": 800, "cells": 4 }
+    },
+    {
+      "id": "ref6",
+      "kind": "reference",
+      "name": "Student resources",
+      "description": "Blue and violet tile pattern.",
+      "preview": "./assets/ref-6.webp",
+      "deepLink": "./?template=ref6",
+      "format": { "width": 1600, "height": 900, "cells": 9 }
+    },
+    {
+      "id": "ref7",
+      "kind": "reference",
+      "name": "Capabilities panel",
+      "description": "Minimal inset grid.",
+      "preview": "./assets/ref-7.webp",
+      "deepLink": "./?template=ref7",
+      "format": { "width": 1600, "height": 900, "cells": 7 }
+    },
+    {
+      "id": "ref8",
+      "kind": "reference",
+      "name": "Magenta gradient",
+      "description": "Magenta and purple background.",
+      "preview": "./assets/ref-8.webp",
+      "deepLink": "./?template=ref8",
+      "format": { "width": 1600, "height": 900, "cells": 9 }
+    },
+    {
+      "id": "ref9",
+      "kind": "reference",
+      "name": "Student challenge",
+      "description": "Lavender and lime gradient.",
+      "preview": "./assets/ref-9.webp",
+      "deepLink": "./?template=ref9",
+      "format": { "width": 1900, "height": 800, "cells": 7 }
+    }
+  ],
+  "assets": {
+    "portrait": "./assets/builtin-portrait.webp",
+    "logos": [
+      { "name": "AWS white", "svg": "./assets/aws-logo-white.svg", "webp": "./assets/aws-logo-white.webp" },
+      { "name": "AWS dark", "svg": "./assets/aws-logo-dark.svg", "webp": "./assets/aws-logo-dark.webp" }
+    ],
+    "references": ["./assets/ref-0.webp", "./assets/ref-1.webp", "./assets/ref-2.webp", "./assets/ref-3.webp", "./assets/ref-4.webp", "./assets/ref-5.webp", "./assets/ref-6.webp", "./assets/ref-7.webp", "./assets/ref-8.webp", "./assets/ref-9.webp"]
+  }
+}
