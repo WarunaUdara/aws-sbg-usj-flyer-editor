@@ -12,8 +12,15 @@ async function primeOfflineCache(): Promise<void> {
     "./llms.txt",
     "./templates.json",
     "./schema/project.schema.json",
+    "./examples/agent-starter.builder.json",
     "./manifest.webmanifest",
     "./icon.svg",
+    "./assets/builtin-portrait.webp",
+    "./assets/aws-logo-white.svg",
+    "./assets/aws-logo-dark.svg",
+    "./assets/aws-logo-white.webp",
+    "./assets/aws-logo-dark.webp",
+    ...Array.from({ length: 10 }, (_, index) => `./assets/ref-${index}.webp`),
   ]);
   for (const entry of performance.getEntriesByType("resource")) {
     const url = new URL(entry.name);
