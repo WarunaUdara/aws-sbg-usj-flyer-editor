@@ -74,6 +74,24 @@ describe("shipped assets", () => {
     );
   });
 
+  it("ships a loadable agent starter project", () => {
+    const example = readJson("public/examples/agent-starter.builder.json") as {
+      version: number;
+      w: number;
+      h: number;
+      n: number;
+      tiles: Array<{ c: number; r: number; size: number }>;
+      objects: Array<{ type: string }>;
+    };
+    expect(example.version).toBe(1);
+    expect(example.w).toBe(1200);
+    expect(example.h).toBe(1200);
+    expect(example.n).toBeGreaterThanOrEqual(3);
+    expect(example.tiles.length).toBeGreaterThan(0);
+    expect(example.tiles.every((tile) => Number.isInteger(tile.size) && tile.size >= 1)).toBe(true);
+    expect(example.objects.some((object) => object.type === "text")).toBe(true);
+  });
+
   it("documents the bridge and all template ids for agents", () => {
     const llms = readFileSync(join(root, "public/llms.txt"), "utf8");
     for (const method of [

@@ -1,4 +1,4 @@
-const CACHE = "builder-studio-pro-v2-1";
+const CACHE = "builder-studio-pro-v2-2";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -21,6 +21,26 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  if (request.mode === "navigate") {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE);
+        try {
+          const response = await fetch(request);
+          if (response.ok) cache.put(request, response.clone());
+          return response;
+        } catch (error) {
+          const cached = await cache.match(request, { ignoreSearch: true });
+          if (cached) return cached;
+          const shell = await cache.match("./", { ignoreSearch: true });
+          if (shell) return shell;
+          throw error;
+        }
+      })(),
+    );
+    return;
+  }
+
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
@@ -39,10 +59,8 @@ self.addEventListener("fetch", (event) => {
         if (response.ok) cache.put(request, response.clone());
         return response;
       } catch (error) {
-        if (request.mode === "navigate") {
-          const shell = await cache.match("./", { ignoreSearch: true });
-          if (shell) return shell;
-        }
+        const fallback = await cache.match(request, { ignoreSearch: true });
+        if (fallback) return fallback;
         throw error;
       }
     })(),
